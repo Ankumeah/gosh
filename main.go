@@ -5,13 +5,14 @@ import (
 	"os"
 
 	"github.com/Ankumeah/gosh/ast"
+	codegen "github.com/Ankumeah/gosh/code_gen"
 	"github.com/Ankumeah/gosh/lexer"
 )
 
 func main() {
-	lexer := lexer.Lexer{}
+	content := ReadFile(ParseArgs())
 
-	tokens, err := lexer.Lex(sampleCode) // TODO: Read file
+	tokens, err := (&lexer.Lexer{}).Lex(content)
 	if err != nil {
 		fmt.Printf("Error lexing: %v\n", err)
 		os.Exit(1)
@@ -23,5 +24,5 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Printf("AST: %#v\n", root) // TODO: Code gen
+	WriteFile(codegen.CodeGen(root))
 }
