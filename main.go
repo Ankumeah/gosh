@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/Ankumeah/gosh/ast"
 	"github.com/Ankumeah/gosh/lexer"
 )
 
@@ -12,9 +13,15 @@ func main() {
 
 	tokens, err := lexer.Lex(sampleCode) // TODO: Read file
 	if err != nil {
-		fmt.Printf("Error parsing: %v\n", err)
+		fmt.Printf("Error lexing: %v\n", err)
 		os.Exit(1)
 	}
 
-	fmt.Printf("Tokens: %#v\n", tokens) // TODO: IR or some magic, idk
+	root, err := ast.Parse(tokens)
+	if err != nil {
+		fmt.Printf("Error paresing: %v\n", err)
+		os.Exit(1)
+	}
+
+	fmt.Printf("AST: %#v\n", root) // TODO: Code gen
 }
