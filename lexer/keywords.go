@@ -7,4 +7,7 @@ var keywords = map[string]Token{
 
 var oprators = map[string]Token{
 	"+": Token{Typ: OprationTokenType, Data: "+"},
+	"-": Token{Typ: OprationTokenType, Data: "-"},
+	"*": Token{Typ: OprationTokenType, Data: "*"},
+	"/": Token{Typ: OprationTokenType, Data: "/"},
 }
