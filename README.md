@@ -42,6 +42,6 @@ This will output a valid go file at `./out.go`
 
 And thats it.. not very many features
 
-## Looks like it just adds a few line before and after the src?
+## Looks like it just adds a few line before and after the source code?
 I promise its doing the whole lexer -> parser -> codegen pipeline.
 Its just that it does not have enough features to really see that
