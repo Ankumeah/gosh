@@ -31,6 +31,9 @@ Usage: ./gosh [-f <path>] <file>
 ./gosh sample.go
 ```
 
+> [!NOTE]
+> This just outputs a go file which has to be further compiled by the go compiler
+
 This will output a valid go file at `./out.go`
 
 ## What works so far
